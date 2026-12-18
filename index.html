@@ -113,7 +113,7 @@ const msg=document.createElement('div');const st=document.createElement('button'
 let stop=false;st.onclick=()=>{stop=true;st.textContent='Saving…'};box.append(msg,st);document.body.append(box);
 const meta=(d,n)=>(d.querySelector('meta[property="'+n+'"],meta[name="'+n+'"]')||{}).content||'';
 function extract(d,url){
- let next=null;for(const a of d.querySelectorAll('a[href]')){const t=(a.textContent+' '+(a.title||'')+' '+(a.getAttribute('aria-label')||'')).replace(/\s+/g,' ').trim();if(NX.test(t)||/\b(next[-_ ]?chap(ter)?|btn-next|next_chap|nextchapter|next_page|nav-next|next-post)\b/i.test(a.id+' '+a.className+' '+(a.parentElement&&a.parentElement.className||''))){const h=a.getAttribute('href');if(h&&!/^(javascript:|#)/i.test(h)){next=h;break}}}
+ let next=null;for(const a of d.querySelectorAll('a[href]')){const at=a.textContent.replace(/\s+/g,' ').trim();const t=(at+' '+(a.title||'')+' '+(a.getAttribute('aria-label')||'')).replace(/\s+/g,' ').trim();if(NX.test(at)||NX.test(t)||/(^|[\s_-])next([\s_-]|$)|next[-_ ]?chap(ter)?|btn-next|next_chap|nextchapter|next_page|nav-next|next-post/i.test(a.id+' '+a.className+' '+(a.parentElement&&a.parentElement.className||''))){const h=a.getAttribute('href');if(h&&!/^(javascript:|#)/i.test(h)){next=h;break}}}
  if(!next){const l=d.querySelector('link[rel=next],a[rel~=next]');next=l&&l.getAttribute('href')}
  try{next=next?new URL(next,url).href:null}catch(e){next=null}
  const c=d.cloneNode(true);c.querySelectorAll('script,style,noscript,iframe,ins,form,button,nav,header,footer,aside,select,[class*="advert"],[class*="ads-"],[class*="share"],[class*="comment"],[id*="comment"],[hidden]').forEach(e=>e.remove());
@@ -521,8 +521,8 @@ const JUNK=/(read|find|visit|get)\b.{0,40}\b(latest|newest|first|fastest|full|up
 async function extractChapter(html,url){const doc=new DOMParser().parseFromString(html,'text/html');
   const meta=n=>doc.querySelector(`meta[property="${n}"],meta[name="${n}"]`)?.getAttribute('content')?.trim()||'';
   const out={novel:meta('og:novel:book_name')||meta('og:novel:novel_name')||'',author:meta('og:novel:author')||meta('author')||meta('book:author')||'',image:meta('og:image'),next:null,title:'',blocks:[]};
-  for(const a of doc.querySelectorAll('a[href]')){const t=(a.textContent+' '+(a.title||'')+' '+(a.getAttribute('aria-label')||'')).replace(/\s+/g,' ').trim();
-    if(/^(next(\s*(chapter|chap|ch\.?|page|episode))?\s*[›»>→]*|[›»→]|下一章|下一页|下一頁|下一章节|下一话|다음\s*화?|次へ|次の話|次話|chương sau|capítulo siguiente|siguiente)$/i.test(t)||/\b(next[-_ ]?chap(ter)?|btn-next|next_chap|nextchapter|chapter-next)\b/i.test(a.id+' '+a.className)){out.next=a.getAttribute('href');break}}
+  for(const a of doc.querySelectorAll('a[href]')){const at=a.textContent.replace(/\s+/g,' ').trim();const t=(at+' '+(a.title||'')+' '+(a.getAttribute('aria-label')||'')).replace(/\s+/g,' ').trim();const NXr=/^(next(\s*(chapter|chap|ch\.?|page|episode))?\s*[›»>→]*|[›»→]|下一章|下一页|下一頁|下一章节|下一话|다음\s*화?|次へ|次の話|次話|chương sau|capítulo siguiente|siguiente)$/i;
+    if(NXr.test(at)||NXr.test(t)||/(^|[\s_-])next([\s_-]|$)|next[-_ ]?chap(ter)?|btn-next|next_chap|nextchapter|chapter-next|nav-next|next-post/i.test(a.id+' '+a.className)){out.next=a.getAttribute('href');break}}
   if(!out.next)out.next=doc.querySelector('link[rel=next],a[rel~=next]')?.getAttribute('href')||null;
   if(out.next&&!/^(javascript:|#|mailto:)/i.test(out.next)){try{out.next=new URL(out.next,url).href}catch{out.next=null}}else out.next=null;
   for(const e of doc.querySelectorAll('script,style,noscript,iframe,ins,form,button,nav,header,footer,aside,select,[class*="advert"],[id*="advert"],[class*="ads-"],[class*="share"],[id*="comment"],[class*="comment"],[class*="breadcrumb"],[style*="display:none"],[style*="display: none"],[hidden]'))e.remove();
