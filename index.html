@@ -1028,11 +1028,12 @@ footer{background:transparent;border-top:1px solid rgba(198,162,79,.5)}
 })();
 </script>
 <style>
-/* ===== Exact-artwork home: show Rui's full mockup with real buttons on top ===== */
+/* ===== Exact-artwork home (wide) + readable layout (narrow) ===== */
 body{padding-left:0}
 #rail,#railBtn,#railScrim{display:none!important}
-#top,#empty{display:none!important}
-#stage{display:block;padding:0;min-height:100vh;min-height:100dvh;background:#ece0c6}
+#empty{display:none!important}
+#stage{display:none;padding:0;min-height:100vh;min-height:100dvh;background:#ece0c6}
+#top{display:none}
 .stageInner{position:relative;width:100%;line-height:0}
 .heroimg{width:100%;height:auto;display:block;border-radius:0;box-shadow:none;-webkit-user-select:none;user-select:none}
 .hot{position:absolute;margin:0;padding:0;background:transparent;border:0;cursor:pointer;min-height:0;border-radius:12px;-webkit-tap-highlight-color:transparent}
@@ -1042,7 +1043,12 @@ body{padding-left:0}
 .hotChoose:hover,.hotDrop:hover{background:rgba(255,255,255,.06)}
 #slotBm{left:64.7%;top:32%;width:11.6%;height:3.9%}
 #slotCopy{left:65.7%;top:35.8%;width:9.2%;height:3.6%}
-#slotBm>*,#slotCopy>*{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;min-height:0!important;background:transparent!important;color:transparent!important;border:0!important;box-shadow:none!important;font-size:0!important;border-radius:12px!important;opacity:0}
+#stage #slotBm>*,#stage #slotCopy>*{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;min-height:0!important;background:transparent!important;color:transparent!important;border:0!important;box-shadow:none!important;font-size:0!important;border-radius:12px!important;opacity:0}
+/* wide screens (computer / tablet landscape): show the full artwork home */
+body.vwide:not(.vbook) #stage{display:flex}
+/* narrow screens (phone / tablet portrait): show the readable landing instead */
+body.vnarrow:not(.vbook) #top{display:block}
+body.vnarrow #scene{opacity:1}
 #lib{background:rgba(251,244,230,.9)}
 </style>
 <script>
@@ -1054,14 +1060,23 @@ body{padding-left:0}
  document.getElementById('hotDrop')?.addEventListener('click',open);
  // allow dropping a file anywhere on the home art (the app's global drop handler does the rest)
  for(const ev of['dragover','dragenter'])addEventListener(ev,e=>{e.preventDefault()});
- // move the real bookmark controls onto their spots in the artwork
- const place=(id,slot)=>{const el=document.getElementById(id),s=document.getElementById(slot);if(el&&s){s.appendChild(el);el.setAttribute('draggable',id==='bmLink'?'true':'false');el.setAttribute('aria-hidden','false')}};
- const relocate=()=>{place('bmLink','slotBm');place('bmCopy','slotCopy')};
- if(document.readyState!=='loading')relocate();else addEventListener('DOMContentLoaded',relocate);
- // show the artwork home when no book is open; the functional view when one is
- const sync=()=>{const opened=work&&!work.classList.contains('hide');if(stage)stage.style.display=opened?'none':'flex'};
- if(work)new MutationObserver(sync).observe(work,{attributes:true,attributeFilter:['class']});
- sync();
+ // the real bookmark controls: live in #web (readable card) on phones,
+ // move onto the painted pills in the artwork on wide screens.
+ const bm=document.getElementById('bmLink'),cp=document.getElementById('bmCopy');
+ const bmHome=bm&&bm.parentNode,cpHome=cp&&cp.parentNode;
+ const slotBm=document.getElementById('slotBm'),slotCopy=document.getElementById('slotCopy');
+ const place=(el,dest,drag)=>{if(el&&dest&&el.parentNode!==dest){dest.appendChild(el);el.setAttribute('draggable',drag?'true':'false');el.setAttribute('aria-hidden','false')}};
+ const MQ=window.matchMedia('(min-width:901px)');
+ const apply=()=>{
+   const wide=MQ.matches, opened=work&&!work.classList.contains('hide');
+   const b=document.body.classList;
+   b.toggle('vwide',wide); b.toggle('vnarrow',!wide); b.toggle('vbook',!!opened);
+   if(wide){place(bm,slotBm,true);place(cp,slotCopy,false);}
+   else{place(bm,bmHome,true);place(cp,cpHome,false);}
+ };
+ if(document.readyState!=='loading')apply();else addEventListener('DOMContentLoaded',apply);
+ MQ.addEventListener?.('change',apply);
+ if(work)new MutationObserver(apply).observe(work,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
