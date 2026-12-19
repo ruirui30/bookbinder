@@ -6,7 +6,7 @@
 <title>Bookbinder</title>
 <meta name="description" content="An ebook converter and reader that runs in your browser. Open a PDF, EPUB, Word, HTML, Markdown or text file, read it, tidy its title and author, design or replace its cover, and save it as EPUB, PDF, Word, HTML, Markdown or text.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#3b1f4a">
+<meta name="theme-color" content="#32271a">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Inter:wght@400;600;700&family=Noto+Serif:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Serif+TC:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16111a);--ink:light-dark(#1d1621,#efe8f2);--mute:light-dark(#6a5d72,#b5a8bd);--plum:#3b1f4a;--plum2:light-dark(#f3ecf6,#261a2d);--line:light-dark(#e4dae9,#3a2d42);--teal:#00a896;--tealink:light-dark(#00796b,#3fd6c3);--card:light-dark(#ffffff,#1e1623)}
+:root{color-scheme:light dark;--bg:light-dark(#f3ead6,#1b150d);--ink:light-dark(#2b2117,#ece1cc);--mute:light-dark(#6f6049,#a89676);--plum:#32271a;--plum2:light-dark(#e9dcbf,#241c11);--line:light-dark(#dccdac,#473a27);--teal:#7b2f2f;--tealink:light-dark(#8a4a27,#d7a94f);--gold:#b48a4e;--card:light-dark(#fbf4e6,#231b11)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
@@ -38,25 +38,25 @@ label{font-size:14px;color:var(--mute);display:grid;gap:4px}
 #top{background:var(--plum);color:#fff;padding-top:env(safe-area-inset-top)}
 #top .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:40px 48px}
 #top h1{font-size:clamp(36px,6vw,52px)}
-#top p{color:#e5d7ec;max-width:34em;margin:14px 0 22px}
+#top p{color:#e6d8bd;max-width:34em;margin:14px 0 22px}
 .side{display:grid;gap:14px}
-#web{background:#2a1535;border-radius:18px;padding:16px 18px;display:grid;gap:10px}
+#web{background:#241a10;border-radius:18px;padding:16px 18px;display:grid;gap:10px}
 #web>label{color:#fff;font-weight:600;font-size:15px}
 #web .row{display:flex;gap:8px;flex-wrap:wrap}#web .row>input{flex:1 1 220px}#web select{flex:1 1 200px;width:auto}
-#web .inl{display:flex;align-items:center;gap:6px;color:#e5d7ec;flex:none}#web .inl input{width:90px}
-#wNote{margin:0;font-size:14px;color:#d6c4df}
-#bm{border-top:1px solid #ffffff22;padding-top:12px;color:#e5d7ec;font-size:14px}#bm b{color:#fff;font-size:15px}#bm ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
-#bmLink{display:inline-block;background:#00a896;color:#fff;font-weight:700;padding:6px 12px;border-radius:9px;text-decoration:none;cursor:grab}
+#web .inl{display:flex;align-items:center;gap:6px;color:#e6d8bd;flex:none}#web .inl input{width:90px}
+#wNote{margin:0;font-size:14px;color:#cab999}
+#bm{border-top:1px solid #ffffff22;padding-top:12px;color:#e6d8bd;font-size:14px}#bm b{color:#fff;font-size:15px}#bm ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+#bmLink{display:inline-block;background:var(--gold);color:#2a2012;font-weight:700;padding:6px 12px;border-radius:9px;text-decoration:none;cursor:grab}
 #bmCopy{min-height:32px;padding:0 10px;font-size:14px;background:#ffffff22;color:#fff}
-#drop{border:3px dashed #8c6a9e;border-radius:22px;padding:26px;text-align:center;background:#4a2a5c;transition:background .15s}
-#drop.over{background:#5d3672;border-color:var(--teal)}
+#drop{border:3px dashed #8a7452;border-radius:22px;padding:26px;text-align:center;background:#2e2415;transition:background .15s}
+#drop.over{background:#3a2d19;border-color:var(--teal)}
 #drop svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto 10px}
 #drop strong{display:block;font-size:19px;margin-bottom:4px}
-#drop small{color:#d6c4df}
+#drop small{color:#cab999}
 #pick{margin-top:14px}
 .fmts{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
 .fmts span{background:#ffffff1f;border-radius:99px;padding:4px 12px}
-.fmts b{color:#7ff0e1;font-weight:600;width:100%;font-size:14px}
+.fmts b{color:#e0c088;font-weight:600;width:100%;font-size:14px}
 @media(max-width:820px){#top .wrap{grid-template-columns:1fr;padding-block:28px}}
 @media(max-width:600px){.fmts{display:none}#top p{margin-bottom:0}}
 </style>
@@ -71,15 +71,15 @@ label{font-size:14px;color:var(--mute);display:grid;gap:4px}
     <div class="side">
     <div id="drop">
       <svg viewBox="0 0 360 200" aria-hidden="true">
-        <rect x="20" y="176" width="320" height="10" rx="3" fill="#2a1535"/>
-        <rect x="40" y="62" width="40" height="114" rx="4" fill="#00a896"/><rect x="46" y="78" width="28" height="4" fill="#fff" opacity=".7"/><rect x="46" y="150" width="28" height="4" fill="#fff" opacity=".7"/>
-        <rect x="84" y="40" width="34" height="136" rx="4" fill="#f4d6e8"/><rect x="90" y="60" width="22" height="34" rx="2" fill="#3b1f4a"/>
-        <rect x="122" y="76" width="46" height="100" rx="4" fill="#ff8fa3"/><rect x="128" y="90" width="34" height="3" fill="#3b1f4a"/><rect x="128" y="96" width="34" height="3" fill="#3b1f4a"/>
+        <rect x="20" y="176" width="320" height="10" rx="3" fill="#241a10"/>
+        <rect x="40" y="62" width="40" height="114" rx="4" fill="#5b6b4a"/><rect x="46" y="78" width="28" height="4" fill="#efe3c8" opacity=".8"/><rect x="46" y="150" width="28" height="4" fill="#efe3c8" opacity=".8"/>
+        <rect x="84" y="40" width="34" height="136" rx="4" fill="#cbb389"/><rect x="90" y="60" width="22" height="34" rx="2" fill="#32271a"/>
+        <rect x="122" y="76" width="46" height="100" rx="4" fill="#7b2f2f"/><rect x="128" y="90" width="34" height="3" fill="#efe3c8"/><rect x="128" y="96" width="34" height="3" fill="#efe3c8"/>
         <g transform="rotate(14 205 176)"><rect x="178" y="52" width="38" height="124" rx="4" fill="#e6c36a"/><rect x="184" y="70" width="26" height="40" rx="2" fill="#fff" opacity=".85"/></g>
-        <rect x="244" y="30" width="96" height="146" rx="6" fill="#fff"/><rect x="244" y="30" width="12" height="146" rx="3" fill="#00a896"/>
-        <text x="298" y="86" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="20" font-weight="700" fill="#3b1f4a">EPUB</text>
-        <path d="M282 104h32l-8-8M314 112h-32l8 8" stroke="#3b1f4a" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <text x="298" y="146" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="20" font-weight="700" fill="#3b1f4a">PDF</text>
+        <rect x="244" y="30" width="96" height="146" rx="6" fill="#f3ebdd"/><rect x="244" y="30" width="12" height="146" rx="3" fill="#5b6b4a"/>
+        <text x="298" y="86" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="20" font-weight="700" fill="#32271a">EPUB</text>
+        <path d="M282 104h32l-8-8M314 112h-32l8 8" stroke="#32271a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <text x="298" y="146" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="20" font-weight="700" fill="#32271a">PDF</text>
       </svg>
       <strong>Drop books here</strong>
       <small>or choose one or more files from your device</small><br>
@@ -164,7 +164,7 @@ const ok=document.createElement('button');ok.textContent='Close';ok.style.cssTex
 #status .wrap{display:flex;gap:14px;align-items:center;min-height:44px}
 #bar{flex:1;height:6px;background:#ffffff55;border-radius:9px;overflow:hidden;max-width:300px}#bar i{display:block;height:100%;width:0;background:#fff}
 </style>
-<div id="status" class="hide" role="status"><div class="wrap"><span id="msg"></span><div id="bar"><i></i></div><button type="button" id="stop" class="hide" style="min-height:34px;background:#fff;color:#00796b">Stop</button></div></div>
+<div id="status" class="hide" role="status"><div class="wrap"><span id="msg"></span><div id="bar"><i></i></div><button type="button" id="stop" class="hide" style="min-height:34px;background:#fff;color:#7b2f2f">Stop</button></div></div>
 
 <style>
 #lib{background:var(--plum2);border-bottom:1px solid var(--line)}
@@ -227,6 +227,10 @@ const ok=document.createElement('button');ok.textContent='Close';ok.style.cssTex
       <label>File names<select id="oFn"><option value="ta">Title - Author</option><option value="at">Author - Title</option><option value="t">Title only</option></select></label>
     </div>
     <div class="grid" id="formats"></div>
+    <div id="sendRow" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <button type="button" class="go" id="sendBtn">Send to Kindle, Drive, Dropbox…</button>
+      <label style="flex-direction:row;align-items:center;gap:6px">as <select id="sendFmt" style="width:auto"><option value="epub">EPUB (best for Kindle)</option><option value="pdf">PDF</option><option value="docx">Word</option><option value="html">Web page</option></select></label>
+    </div>
     <p class="note" id="convNote"></p>
   </section>
 
@@ -649,6 +653,16 @@ $('#formats').addEventListener('click',async e=>{const k=e.target.closest('butto
   working=true;$$('#formats button').forEach(b=>b.disabled=true);busy('Converting to '+f.n,0);
   try{const out=await f.f(cur);busy(null);await save(fname(cur,k),out)}catch(err){console.error(err);busy(null);toast('Conversion failed: '+(err.message||err))}
   working=false;$$('#formats button').forEach(b=>b.disabled=false)});
+async function shareFile(name,data){try{const ext=(name.split('.').pop()||'').toLowerCase();const blob=data instanceof Blob&&data.type?data:new Blob([data],{type:SAVE_MIME[ext]||'application/octet-stream'});
+  const file=new File([blob],name,{type:blob.type||'application/octet-stream'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});return true}catch(e){if(e&&e.name==='AbortError')return true}}
+  return false}catch{return false}}
+$('#sendBtn').onclick=async()=>{if(!cur||working)return;const k=$('#sendFmt').value;const f=FORMATS.find(x=>x.k===k);if(!f)return;
+  working=true;$('#sendBtn').disabled=true;busy('Preparing '+f.n,0);
+  try{const out=await f.f(cur);busy(null);const name=fname(cur,k);const shared=await shareFile(name,out);
+    if(!shared){await save(name,out);toast('Your device can’t share files here, so '+name+' was downloaded — on a computer, use Send to Kindle or your Drive/Dropbox app to upload it.')}}
+  catch(err){console.error(err);busy(null);toast('Couldn’t prepare the file: '+(err.message||err))}
+  working=false;$('#sendBtn').disabled=false};
 
 // ---------- UI ----------
 const drop=$('#drop');
