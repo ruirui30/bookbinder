@@ -75,8 +75,6 @@ label{font-size:14px;color:var(--mute);display:grid;gap:4px}
 </nav>
 <div id="railScrim" hidden></div>
 
-<header id="brandbar"><span class="bbadge"><img src="icon-192.png" alt="" class="bbicon"><span class="bbname">Bookbinder</span></span></header>
-
 <div id="stage" aria-label="Bookbinder home">
   <div class="stageInner">
     <img class="heroimg" src="hero.jpg" alt="Bookbinder — open, read, collect and transform your books" draggable="false">
@@ -1030,21 +1028,41 @@ footer{background:transparent;border-top:1px solid rgba(198,162,79,.5)}
 })();
 </script>
 <style>
-/* ===== Home: no sidebar, small framed brand badge, fully responsive ===== */
-#rail,#railBtn,#railScrim,#stage{display:none!important}
-body{padding-left:0!important;padding-top:0!important}
-#scene{opacity:1}
-#top h1{display:none}
-#top .wrap{padding-block:12px 40px}
-#brandbar{position:relative;z-index:5;padding:16px clamp(14px,3vw,28px) 0}
-.bbadge{display:inline-flex;align-items:center;gap:11px;padding:7px 18px 7px 8px;background:linear-gradient(#fdf8ec,#f5ead3);border:1px solid var(--goldline);border-radius:999px;box-shadow:0 6px 18px rgba(74,46,16,.16), inset 0 0 0 3px #fbf4e4, inset 0 0 0 4px rgba(198,162,79,.5)}
-.bbicon{width:40px;height:40px;border-radius:10px;display:block;object-fit:cover;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-.bbname{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:23px;color:#4a3317}
+/* ===== Exact-artwork home: show Rui's full mockup with real buttons on top ===== */
+body{padding-left:0}
+#rail,#railBtn,#railScrim{display:none!important}
+#top,#empty{display:none!important}
+#stage{display:block;padding:0;min-height:100vh;min-height:100dvh;background:#ece0c6}
+.stageInner{position:relative;width:100%;line-height:0}
+.heroimg{width:100%;height:auto;display:block;border-radius:0;box-shadow:none;-webkit-user-select:none;user-select:none}
+.hot{position:absolute;margin:0;padding:0;background:transparent;border:0;cursor:pointer;min-height:0;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.hot:focus-visible{outline:3px solid #7b2f2f;outline-offset:2px}
+.hotDrop{left:12.1%;top:21.5%;width:42.5%;height:33%}
+.hotChoose{left:28.1%;top:46%;width:14.1%;height:5.6%;color:transparent;font-size:0;overflow:hidden}
+.hotChoose:hover,.hotDrop:hover{background:rgba(255,255,255,.06)}
+#slotBm{left:64.7%;top:32%;width:11.6%;height:3.9%}
+#slotCopy{left:65.7%;top:35.8%;width:9.2%;height:3.6%}
+#slotBm>*,#slotCopy>*{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;min-height:0!important;background:transparent!important;color:transparent!important;border:0!important;box-shadow:none!important;font-size:0!important;border-radius:12px!important;opacity:0}
 #lib{background:rgba(251,244,230,.9)}
-@media(max-width:600px){.bbname{font-size:20px}.bbicon{width:34px;height:34px}#brandbar{padding-top:12px}}
 </style>
 <script>
-(()=>{for(const ev of['dragover','dragenter'])addEventListener(ev,e=>{e.preventDefault()})})();
+(()=>{
+ const stage=document.getElementById('stage'),work=document.getElementById('work');
+ const file=document.getElementById('file');
+ const open=()=>file&&file.click();
+ document.getElementById('hotChoose')?.addEventListener('click',open);
+ document.getElementById('hotDrop')?.addEventListener('click',open);
+ // allow dropping a file anywhere on the home art (the app's global drop handler does the rest)
+ for(const ev of['dragover','dragenter'])addEventListener(ev,e=>{e.preventDefault()});
+ // move the real bookmark controls onto their spots in the artwork
+ const place=(id,slot)=>{const el=document.getElementById(id),s=document.getElementById(slot);if(el&&s){s.appendChild(el);el.setAttribute('draggable',id==='bmLink'?'true':'false');el.setAttribute('aria-hidden','false')}};
+ const relocate=()=>{place('bmLink','slotBm');place('bmCopy','slotCopy')};
+ if(document.readyState!=='loading')relocate();else addEventListener('DOMContentLoaded',relocate);
+ // show the artwork home when no book is open; the functional view when one is
+ const sync=()=>{const opened=work&&!work.classList.contains('hide');if(stage)stage.style.display=opened?'none':'flex'};
+ if(work)new MutationObserver(sync).observe(work,{attributes:true,attributeFilter:['class']});
+ sync();
+})();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
