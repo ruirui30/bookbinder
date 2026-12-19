@@ -1,6 +1,6 @@
 // Bookbinder offline support: keeps the app and its helper libraries cached.
-const CACHE = 'bookbinder-v10';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './bg.jpg'];
+const CACHE = 'bookbinder-v11';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './bg.jpg', './hero.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

@@ -75,6 +75,16 @@ label{font-size:14px;color:var(--mute);display:grid;gap:4px}
 </nav>
 <div id="railScrim" hidden></div>
 
+<div id="stage" aria-label="Bookbinder home">
+  <div class="stageInner">
+    <img class="heroimg" src="hero.jpg" alt="Bookbinder — open, read, collect and transform your books" draggable="false">
+    <button type="button" class="hot hotDrop" id="hotDrop" aria-label="Open books from your device"></button>
+    <button type="button" class="hot hotChoose" id="hotChoose" aria-label="Choose files">Choose files</button>
+    <span class="hot hotslot" id="slotBm" aria-hidden="true"></span>
+    <span class="hot hotslot" id="slotCopy" aria-hidden="true"></span>
+  </div>
+</div>
+
 <style>
 #top{position:relative;overflow:hidden;color:#fff;padding-top:env(safe-area-inset-top);background:radial-gradient(120% 95% at 88% -25%, #4d3b22 0%, transparent 55%),radial-gradient(90% 85% at -5% 120%, #241a10 0%, transparent 60%),var(--plum)}
 #top::before,#top::after{content:"";position:absolute;pointer-events:none;z-index:0;background-size:contain;background-repeat:no-repeat}
@@ -1015,6 +1025,43 @@ footer{background:transparent;border-top:1px solid rgba(198,162,79,.5)}
  const setActive=k=>document.querySelectorAll('#rail .nav').forEach(a=>a.setAttribute('aria-current',a.dataset.nav===k?'page':'false'));
  links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const k=a.dataset.nav;(go[k]||go.home)();if(a.classList.contains('nav'))setActive(k);else setActive('home');if(window.matchMedia('(max-width:860px)').matches)openRail(false)}));
  setActive('home');
+})();
+</script>
+<style>
+/* ===== Exact-artwork home: show Rui's full mockup with real buttons on top ===== */
+body{padding-left:0}
+#rail,#railBtn,#railScrim{display:none!important}
+#top,#empty{display:none!important}
+#stage{display:flex;justify-content:center;align-items:flex-start;padding:clamp(10px,2.5vw,30px);min-height:100vh;min-height:100dvh;background:#ece0c6}
+.stageInner{position:relative;width:100%;max-width:1586px;line-height:0}
+.heroimg{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 22px 60px rgba(60,40,15,.28);-webkit-user-select:none;user-select:none}
+.hot{position:absolute;margin:0;padding:0;background:transparent;border:0;cursor:pointer;min-height:0;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.hot:focus-visible{outline:3px solid #7b2f2f;outline-offset:2px}
+.hotDrop{left:23.4%;top:21.5%;width:37.4%;height:33%}
+.hotChoose{left:37%;top:46%;width:13.3%;height:5.6%;color:transparent;font-size:0;overflow:hidden}
+.hotChoose:hover,.hotDrop:hover{background:rgba(255,255,255,.06)}
+#slotBm{left:69.2%;top:32%;width:10.6%;height:3.9%}
+#slotCopy{left:69.9%;top:35.8%;width:8.6%;height:3.6%}
+#slotBm>*,#slotCopy>*{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;min-height:0!important;background:transparent!important;color:transparent!important;border:0!important;box-shadow:none!important;font-size:0!important;border-radius:12px!important;opacity:0}
+#lib{background:rgba(251,244,230,.9)}
+</style>
+<script>
+(()=>{
+ const stage=document.getElementById('stage'),work=document.getElementById('work');
+ const file=document.getElementById('file');
+ const open=()=>file&&file.click();
+ document.getElementById('hotChoose')?.addEventListener('click',open);
+ document.getElementById('hotDrop')?.addEventListener('click',open);
+ // allow dropping a file anywhere on the home art (the app's global drop handler does the rest)
+ for(const ev of['dragover','dragenter'])addEventListener(ev,e=>{e.preventDefault()});
+ // move the real bookmark controls onto their spots in the artwork
+ const place=(id,slot)=>{const el=document.getElementById(id),s=document.getElementById(slot);if(el&&s){s.appendChild(el);el.setAttribute('draggable',id==='bmLink'?'true':'false');el.setAttribute('aria-hidden','false')}};
+ const relocate=()=>{place('bmLink','slotBm');place('bmCopy','slotCopy')};
+ if(document.readyState!=='loading')relocate();else addEventListener('DOMContentLoaded',relocate);
+ // show the artwork home when no book is open; the functional view when one is
+ const sync=()=>{const opened=work&&!work.classList.contains('hide');if(stage)stage.style.display=opened?'none':'flex'};
+ if(work)new MutationObserver(sync).observe(work,{attributes:true,attributeFilter:['class']});
+ sync();
 })();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
