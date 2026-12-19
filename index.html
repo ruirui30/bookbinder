@@ -253,7 +253,7 @@ const ok=document.createElement('button');ok.textContent='Close';ok.style.cssTex
         <h3>Lettering</h3>
         <div class="row seg" id="fonts"></div>
         <div class="row" style="margin-top:22px"><button type="button" class="go" id="useDesign">Use this design</button><button type="button" id="revert">Back to current cover</button></div>
-        <p class="note">The Photo style places the title over the current cover or your uploaded image. The chosen cover goes into every format you save.</p>
+        <p class="note">The Photo style places the title over the current cover or your uploaded image. You can also drag an image straight onto the cover — a file from your device, or a picture from a web page. The chosen cover goes into every format you save.</p>
       </div>
     </div>
   </section>
@@ -682,8 +682,8 @@ for(const id of['oFn','oBg','oSize','oFs','oMode']){const el=$('#'+id),v=store.g
 function renderChapters(){const box=$('#chs');box.textContent='';cur.chapters.forEach((c,i)=>{const l=document.createElement('label');const n=document.createElement('span');n.textContent=i+1;const inp=document.createElement('input');inp.value=c.title;inp.oninput=()=>{c.title=inp.value;rendered=null};l.append(n,inp);box.append(l)})}
 
 // cover studio
-const PAL=[['#3b1f4a','#f4d6e8','#ffffff'],['#0f3d3e','#e6c36a','#fdf8ec'],['#b3261e','#1a1a1a','#ffffff'],['#1d2b53','#ff8fa3','#ffffff'],['#f2efe6','#1a1a1a','#c0392b'],['#111111','#00c2ad','#ffffff']];
-const STY=[['block','Bold'],['frame','Framed'],['band','Band'],['photo','Photo']];
+const PAL=[['#3b1f4a','#f4d6e8','#ffffff'],['#0f3d3e','#e6c36a','#fdf8ec'],['#b3261e','#1a1a1a','#ffffff'],['#1d2b53','#ff8fa3','#ffffff'],['#f2efe6','#1a1a1a','#c0392b'],['#111111','#00c2ad','#ffffff'],['#ffd6e8','#c3b1e1','#5b4b8a'],['#d0f4de','#a9def9','#2f5d8a'],['#fff1c9','#f7a278','#8a4b32'],['#e4c1f9','#a9def9','#4a4e69'],['#fcd5ce','#cdeac0','#4f6d7a'],['#b8f2e6','#ffa5ab','#5e548e'],['#cfe8ff','#ffc6d9','#3d5a80'],['#f7d6ff','#fff0ab','#6a4c93']];
+const STY=[['block','Bold'],['frame','Framed'],['band','Band'],['cute','Cute'],['sky','Sky'],['gradient','Gradient'],['confetti','Confetti'],['photo','Photo']];
 const FNT=[['serif','Serif','Fraunces,"Noto Serif","Noto Serif TC","Noto Sans Myanmar",serif'],['sans','Sans','Inter,"Noto Sans Myanmar","Noto Serif TC",sans-serif']];
 let design=null,dz={style:'block',pal:0,font:'serif'},photo=null;
 $('#styles').innerHTML=STY.map(s=>`<button type="button" data-s="${s[0]}">${s[1]}</button>`).join('');
@@ -697,10 +697,22 @@ function resetDesign(){design=null;photo=null;syncSeg()}
 async function drawPreview(){if(!cur)return;syncSeg();const cv=$('#cv'),x=cv.getContext('2d');cv.width=800;cv.height=1200;
   if(!design){x.clearRect(0,0,800,1200);$('#cvNote').textContent=cur.cover?'Current cover':'No cover yet — pick a style to design one, or upload an image.';if(cur.cover){try{const img=await loadImg(cur.cover);const s=Math.max(800/img.naturalWidth,1200/img.naturalHeight);x.drawImage(img,(800-img.naturalWidth*s)/2,(1200-img.naturalHeight*s)/2,img.naturalWidth*s,img.naturalHeight*s)}catch{}}else{x.fillStyle='#3b1f4a22';x.fillRect(0,0,800,1200)}return}
   $('#cvNote').textContent='Preview — press “Use this design” to apply';await paintCover(cv,800)}
+const hx=h=>{h=(h||'').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)||0)};
+const tint=(h,a)=>{const[r,g,b]=hx(h),m=v=>Math.round(v+(255-v)*a);return `rgb(${m(r)},${m(g)},${m(b)})`};
+const shade=(h,a)=>{const[r,g,b]=hx(h),m=v=>Math.round(v*(1-a));return `rgb(${m(r)},${m(g)},${m(b)})`};
+const lum=h=>{const[r,g,b]=hx(h);return .2126*r+.7152*g+.0722*b};
 async function paintCover(cv,W){const H=W*1.5,u=W/800;cv.width=W;cv.height=H;const x=cv.getContext('2d');const [bg,acc,ink]=PAL[dz.pal];const fam=FNT.find(f=>f[0]===dz.font)[2];
   const t=cur.title||'Untitled',a=cur.author||'';try{await Promise.all([document.fonts.load(`700 60px ${fam}`,t+a),document.fonts.load(`400 30px ${fam}`,t+a)])}catch{}
   const fit=(text,maxW,maxH,start,weight)=>{let s=start,l;do{x.font=`${weight} ${s}px ${fam}`;l=wrap(t=>x.measureText(t).width,text,maxW);if(l.length*s*1.08<=maxH)break;s-=4}while(s>20);return{s,l}};
   const draw=(res,px,py,align,color)=>{x.fillStyle=color;x.textAlign=align;x.textBaseline='top';res.l.forEach((ln,i)=>x.fillText(ln,px,py+i*res.s*1.08));return py+res.l.length*res.s*1.08};
+  let seed=(t+a).length*2654435761>>>0||12345;const rnd=()=>((seed=seed*1664525+1013904223|0)>>>0)/4294967296;
+  const rr=(X,Y,Wd,Ht,R)=>{if(x.roundRect){x.beginPath();x.roundRect(X,Y,Wd,Ht,R);x.fill()}else x.fillRect(X,Y,Wd,Ht)};
+  const dot=(cx,cy,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()};
+  const star=(cx,cy,s,c,p=5)=>{x.fillStyle=c;x.beginPath();for(let i=0;i<p*2;i++){const r=i%2?s*.42:s,an=Math.PI*i/p-Math.PI/2;x[i?'lineTo':'moveTo'](cx+Math.cos(an)*r,cy+Math.sin(an)*r)}x.closePath();x.fill()};
+  const heart=(cx,cy,s,c)=>{x.fillStyle=c;const o=s/2;x.beginPath();x.moveTo(cx,cy+o*.35);x.bezierCurveTo(cx,cy,cx-o,cy-o*.1,cx-o,cy+o*.38);x.bezierCurveTo(cx-o,cy+o*.82,cx,cy+o*1.1,cx,cy+o*1.45);x.bezierCurveTo(cx,cy+o*1.1,cx+o,cy+o*.82,cx+o,cy+o*.38);x.bezierCurveTo(cx+o,cy-o*.1,cx,cy,cx,cy+o*.35);x.fill()};
+  const spark=(cx,cy,s,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(cx,cy-s);x.quadraticCurveTo(cx+s*.2,cy-s*.2,cx+s,cy);x.quadraticCurveTo(cx+s*.2,cy+s*.2,cx,cy+s);x.quadraticCurveTo(cx-s*.2,cy+s*.2,cx-s,cy);x.quadraticCurveTo(cx-s*.2,cy-s*.2,cx,cy-s);x.fill()};
+  const cloud=(cx,cy,s,c)=>{x.fillStyle=c;x.beginPath();x.arc(cx-s*.6,cy,s*.5,0,7);x.arc(cx,cy-s*.22,s*.66,0,7);x.arc(cx+s*.6,cy,s*.5,0,7);x.rect(cx-s*1.1,cy,s*2.2,s*.55);x.fill()};
+  const darkest=[bg,acc,ink].slice().sort((p,q)=>lum(p)-lum(q))[0];const tcol=lum(darkest)>120?shade(darkest,.62):darkest;
   x.textAlign='left';
   if(dz.style==='photo'){const src=photo||cur.cover;x.fillStyle=bg;x.fillRect(0,0,W,H);if(src){try{const img=await loadImg(src);const s=Math.max(W/img.naturalWidth,H/img.naturalHeight);x.drawImage(img,(W-img.naturalWidth*s)/2,(H-img.naturalHeight*s)/2,img.naturalWidth*s,img.naturalHeight*s)}catch{}}
     const g=x.createLinearGradient(0,H*.35,0,H);g.addColorStop(0,'#0000');g.addColorStop(1,'#000000d0');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -709,14 +721,45 @@ async function paintCover(cv,W){const H=W*1.5,u=W/800;cv.width=W;cv.height=H;con
     const r=fit(t,W-260*u,500*u,100*u,700);const h=r.l.length*r.s*1.08;let yy=(H-h)/2-60*u;yy=draw(r,W/2,yy,'center',ink);x.fillStyle=acc;x.fillRect(W/2-60*u,yy+40*u,120*u,6*u);if(a){x.font=`400 ${36*u}px ${fam}`;x.fillStyle=ink;x.fillText(a,W/2,yy+80*u)}}
   else if(dz.style==='band'){x.fillStyle=bg;x.fillRect(0,0,W,H);x.fillStyle=acc;x.fillRect(0,H*.68,W,H*.32);for(let i=0;i<6;i++){x.globalAlpha=.18;x.beginPath();x.arc(W*.78,H*.3,(60+i*55)*u,0,Math.PI*2);x.strokeStyle=ink;x.lineWidth=4*u;x.stroke()}x.globalAlpha=1;
     const r=fit(t,W-160*u,420*u,104*u,700);draw(r,80*u,H*.68-r.l.length*r.s*1.08-50*u,'left',ink);if(a){x.font=`600 ${38*u}px ${fam}`;x.fillStyle=bg;x.textAlign='left';x.fillText(a,80*u,H*.68+90*u)}}
+  else if(dz.style==='cute'){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,tint(acc,.4));g.addColorStop(1,tint(bg,.35));x.fillStyle=g;x.fillRect(0,0,W,H);
+    const kinds=[0,1,2,3];for(let i=0;i<24;i++){const cx=rnd()*W,cy=rnd()*H,s=(16+rnd()*30)*u,c=i%2?tint(acc,.1):tint(ink,.1);x.globalAlpha=.14+rnd()*.14;const k=kinds[(rnd()*4)|0];if(k===0)heart(cx,cy,s,c);else if(k===1)star(cx,cy,s*.8,c,5);else if(k===2)spark(cx,cy,s*.7,c);else dot(cx,cy,s*.32,c)}x.globalAlpha=1;
+    const cw=W-150*u,cx0=75*u,r=fit(t,cw-90*u,380*u,92*u,700),ch=r.l.length*r.s*1.12+(a?74*u:0)+120*u,cy0=(H-ch)/2;
+    x.fillStyle='rgba(255,255,255,.84)';rr(cx0,cy0,cw,ch,42*u);
+    let yy=cy0+58*u;yy=draw(r,W/2,yy,'center',tcol);spark(cx0+46*u,cy0+46*u,20*u,acc);spark(cx0+cw-44*u,cy0+44*u,15*u,acc);heart(W/2,cy0+ch-46*u,22*u,tint(acc,.05));
+    if(a){x.font=`400 ${34*u}px ${fam}`;x.fillStyle=tcol;x.textAlign='center';x.fillText(a,W/2,yy+34*u)}}
+  else if(dz.style==='sky'){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,tint(acc,.5));g.addColorStop(.55,tint(bg,.3));g.addColorStop(1,tint(bg,.1));x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.globalAlpha=.45;dot(W*.74,H*.19,128*u,tint(acc,.55));x.globalAlpha=1;dot(W*.74,H*.19,92*u,tint(acc,.2));
+    for(let i=0;i<11;i++)star(rnd()*W,rnd()*H*.52,(5+rnd()*8)*u,'rgba(255,255,255,.85)');
+    x.globalAlpha=.95;cloud(W*.3,H*.3,72*u,'#ffffff');cloud(W*.7,H*.46,54*u,'#ffffff');cloud(W*.22,H*.52,46*u,'rgba(255,255,255,.9)');x.globalAlpha=1;
+    const r=fit(t,W-150*u,360*u,96*u,700);let yy=H*.62;yy=draw(r,W/2,yy,'center',tcol);if(a){x.font=`400 ${36*u}px ${fam}`;x.fillStyle=tcol;x.textAlign='center';x.fillText(a,W/2,yy+30*u)}}
+  else if(dz.style==='gradient'){const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,tint(acc,.28));g.addColorStop(.5,tint(bg,.18));g.addColorStop(1,tint(ink,.12));x.fillStyle=g;x.fillRect(0,0,W,H);
+    for(const [bx,by,br,bc] of [[.2,.24,.42,acc],[.86,.72,.5,ink],[.62,.12,.3,bg]]){const rg=x.createRadialGradient(W*bx,H*by,0,W*bx,H*by,W*br);rg.addColorStop(0,tint(bc,.25));rg.addColorStop(1,'rgba(255,255,255,0)');x.globalAlpha=.6;x.fillStyle=rg;x.fillRect(0,0,W,H)}x.globalAlpha=1;
+    const r=fit(t,W-150*u,520*u,112*u,700);let yy=(H-r.l.length*r.s*1.12)/2-30*u;yy=draw(r,80*u,yy,'left',tcol);x.fillStyle=tcol;x.fillRect(80*u,yy+34*u,120*u,8*u);if(a){x.font=`600 ${36*u}px ${fam}`;x.fillStyle=tcol;x.textAlign='left';x.fillText(a,80*u,yy+74*u)}}
+  else if(dz.style==='confetti'){x.fillStyle=tint(bg,.18);x.fillRect(0,0,W,H);const CC=['#ffd6e8','#c3b1e1','#a9def9','#d0f4de','#fff1c9','#ffa5ab','#b8f2e6','#e4c1f9'];
+    for(let i=0;i<64;i++){const cx=rnd()*W,cy=rnd()*H,c=CC[(rnd()*CC.length)|0],s=(10+rnd()*16)*u,k=rnd();x.save();x.translate(cx,cy);x.rotate(rnd()*6);if(k<.42){x.fillStyle=c;rr(-s/2,-s/4,s,s/2,s/6)}else if(k<.72)dot(0,0,s*.4,c);else star(0,0,s*.5,c,5);x.restore()}
+    const cw=W-170*u,cx0=85*u,r=fit(t,cw-70*u,380*u,90*u,700),ch=r.l.length*r.s*1.12+(a?60*u:0)+100*u,cy0=(H-ch)/2;
+    x.fillStyle='rgba(255,255,255,.92)';rr(cx0,cy0,cw,ch,32*u);let yy=cy0+50*u;yy=draw(r,W/2,yy,'center',tcol);if(a){x.font=`400 ${32*u}px ${fam}`;x.fillStyle=tcol;x.textAlign='center';x.fillText(a,W/2,yy+26*u)}}
   else{x.fillStyle=bg;x.fillRect(0,0,W,H);x.fillStyle=acc;x.beginPath();x.arc(W*.92,H*.9,W*.55,0,Math.PI*2);x.fill();x.fillStyle=ink;x.fillRect(80*u,110*u,70*u,12*u);
     const r=fit(t,W-160*u,640*u,120*u,700);draw(r,80*u,170*u,'left',ink);if(a){x.font=`600 ${38*u}px ${fam}`;x.fillStyle=bg;x.textAlign='right';x.fillText(a,W-80*u,H-110*u)}}
   x.textAlign='left'}
 $('#useDesign').onclick=async()=>{if(!design){toast('Pick a style first.');return}const c=document.createElement('canvas');await paintCover(c,1600);cur.cover=c.toDataURL('image/jpeg',.92);resetDesign();drawPreview();renderHead();renderChips();toast('New cover applied to this book.')};
 $('#revert').onclick=()=>{resetDesign();drawPreview()};
+async function useImageSrc(raw){if(!cur){toast('Open a book first.');return}
+  let src=typeof raw==='string'?raw:null;
+  if(!src&&raw&&raw.url){try{const img=await loadImg(raw.url);const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);src=c.toDataURL('image/jpeg',.92)}catch{toast('That image is protected by its website. Save it to your device first, then drag the saved file in.');return}}
+  if(!src)return;
+  try{const img=await loadImg(src);if(img.naturalWidth>2400||!/^data:image\/(jpeg|png)/.test(src)){const s=Math.min(1,2400/img.naturalWidth);const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);src=c.toDataURL('image/jpeg',.9)}}catch{toast('That image couldn’t be read.');return}
+  if(design&&dz.style==='photo'){photo=src;drawPreview();toast('Image set as the photo background.');return}
+  cur.cover=src;resetDesign();drawPreview();renderHead();renderChips();toast('Cover set from image.')}
+async function srcFromDrop(dt){const files=dt.files?[...dt.files]:[];const imgFile=files.find(f=>/^image\//.test(f.type));if(imgFile)return await blobURL(imgFile);
+  let url=(dt.getData('text/uri-list')||dt.getData('text/plain')||'');url=(url.split(/\s+/).find(s=>/^https?:\/\//i.test(s))||'').trim();
+  if(url){try{const r=await fetch(url,{mode:'cors'});if(r.ok){const b=await r.blob();if(/^image\//.test(b.type))return await blobURL(b)}}catch{}return {url}}
+  return null}
 $('#upCover').onclick=()=>$('#coverFile').click();
-$('#coverFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{let src=await blobURL(f);const img=await loadImg(src);if(!/^image\/(jpeg|png)$/.test(f.type)||img.naturalWidth>2400){const s=Math.min(1,2400/img.naturalWidth);const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);src=c.toDataURL('image/jpeg',.9)}
-  if(design&&dz.style==='photo'){photo=src;drawPreview();return}cur.cover=src;resetDesign();drawPreview();renderHead();renderChips();toast('Cover replaced.')}catch{toast('That image couldn’t be read.')}};
+$('#coverFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)useImageSrc(await blobURL(f))};
+{const cwEl=$('#coverWrap');for(const ev of['dragenter','dragover'])cwEl.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();if(e.dataTransfer)e.dataTransfer.dropEffect='copy';cwEl.style.outline='3px dashed var(--teal)';cwEl.style.outlineOffset='6px'});
+  cwEl.addEventListener('dragleave',e=>{if(!cwEl.contains(e.relatedTarget))cwEl.style.outline=''});
+  cwEl.addEventListener('drop',async e=>{e.preventDefault();e.stopPropagation();cwEl.style.outline='';if(!cur){toast('Open a book first.');return}const raw=await srcFromDrop(e.dataTransfer);if(raw)useImageSrc(raw);else toast('Drop an image file, or drag a picture from a web page.')});}
 $('#rmCover').onclick=()=>{if(!cur.cover)return;cur.cover=null;resetDesign();drawPreview();renderHead();renderChips();toast('Cover removed.')};
 $('#saveCover').onclick=async()=>{if(!cur.cover){toast('No cover to save yet.');return}await save(fname(cur,'png'),await coverPng(cur))};
 
