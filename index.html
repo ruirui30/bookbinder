@@ -277,7 +277,15 @@ const ok=document.createElement('button');ok.textContent='Close';ok.style.cssTex
 <style>
 #meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:26px}
 #chs{display:grid;gap:8px;max-height:480px;overflow:auto;padding-right:6px}
-#chs label{grid-template-columns:3em minmax(0,1fr);align-items:center}
+#chs .chrow{display:grid;grid-template-columns:auto 2.2em minmax(0,1fr) auto;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 8px}
+#chs .chrow.drag{opacity:.4}
+#chs .chrow.over{outline:2px dashed var(--teal);outline-offset:1px}
+#chs .grip{cursor:grab;color:var(--mute);min-height:34px;display:flex;align-items:center;padding:0 2px;font-size:18px;line-height:1;touch-action:none;user-select:none}
+#chs .num{color:var(--mute);font-size:13px;text-align:center}
+#chs .chrow input{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:15px}
+#chs .mv{display:flex;gap:4px}
+#chs .mv button{min-height:34px;padding:0 11px;font-size:15px;font-weight:600;background:var(--plum2)}
+#chs .mv button:disabled{opacity:.3;cursor:default}
 .fixbox{background:var(--plum2);border-radius:14px;padding:18px;margin-bottom:26px;display:grid;gap:10px}.fixbox h3{font-size:22px}.fixbox p{margin:0}
 .chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px}.chk input{width:22px;min-height:22px;height:22px;accent-color:var(--teal)}
 </style>
@@ -295,7 +303,8 @@ const ok=document.createElement('button');ok.textContent='Close';ok.style.cssTex
       <label class="chk hide"><input type="checkbox" id="autoFix"> Check every book with Claude when it opens</label>
       <p id="fixMsg" class="note"></p>
     </div>
-    <h3 style="font-size:22px;margin-bottom:12px">Chapters</h3>
+    <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="font-size:22px;margin:0">Chapters</h3><button type="button" id="sortCh" style="min-height:36px;padding:0 12px;font-weight:500;font-size:14px">Sort by number</button></div>
+    <p class="note" style="margin:0 0 12px">Drag the ⠿ handle, or use the ↑ ↓ buttons, to put chapters in the right order. This order is used in the reader and in every file you save.</p>
     <div id="chs"></div>
   </section>
 
@@ -704,7 +713,25 @@ $('#mSeries').oninput=e=>{cur.series=e.target.value.trim()};
 $('#mNum').oninput=e=>{const v=parseFloat(e.target.value);cur.seriesIndex=isFinite(v)?v:''};
 function fillDetails(){$('#mTitle').value=cur.title;$('#mAuthor').value=cur.author||'';$('#mLang').value=cur.lang||'';$('#mSeries').value=cur.series||'';$('#mNum').value=cur.seriesIndex??'';if(design)drawPreview()}
 for(const id of['oFn','oBg','oSize','oFs','oMode']){const el=$('#'+id),v=store.get('bb-'+id);if(v&&[...el.options].some(o=>o.value===v))el.value=v;el.addEventListener('change',()=>store.set('bb-'+id,el.value))}
-function renderChapters(){const box=$('#chs');box.textContent='';cur.chapters.forEach((c,i)=>{const l=document.createElement('label');const n=document.createElement('span');n.textContent=i+1;const inp=document.createElement('input');inp.value=c.title;inp.oninput=()=>{c.title=inp.value;rendered=null};l.append(n,inp);box.append(l)})}
+function moveChapter(from,to){if(!cur||to<0||to>=cur.chapters.length||from===to)return;const[c]=cur.chapters.splice(from,1);cur.chapters.splice(to,0,c);rendered=null;renderChapters()}
+let dragFrom=null;
+function renderChapters(){const box=$('#chs');box.textContent='';cur.chapters.forEach((c,i)=>{
+  const row=document.createElement('div');row.className='chrow';row.draggable=true;row.dataset.i=i;
+  const grip=document.createElement('span');grip.className='grip';grip.textContent='⠿';grip.title='Drag to reorder';grip.setAttribute('aria-hidden','true');
+  const n=document.createElement('span');n.className='num';n.textContent=i+1;
+  const inp=document.createElement('input');inp.value=c.title;inp.setAttribute('aria-label','Chapter '+(i+1)+' title');inp.oninput=()=>{c.title=inp.value;rendered=null};
+  inp.addEventListener('pointerdown',()=>row.draggable=false);inp.addEventListener('pointerup',()=>row.draggable=true);inp.addEventListener('blur',()=>row.draggable=true);
+  const mv=document.createElement('div');mv.className='mv';
+  const up=document.createElement('button');up.type='button';up.textContent='↑';up.title='Move up';up.setAttribute('aria-label','Move chapter '+(i+1)+' up');up.disabled=i===0;up.onclick=()=>moveChapter(i,i-1);
+  const dn=document.createElement('button');dn.type='button';dn.textContent='↓';dn.title='Move down';dn.setAttribute('aria-label','Move chapter '+(i+1)+' down');dn.disabled=i===cur.chapters.length-1;dn.onclick=()=>moveChapter(i,i+1);
+  mv.append(up,dn);row.append(grip,n,inp,mv);box.append(row)});
+  if(!box._dnd){box._dnd=1;
+    box.addEventListener('dragstart',e=>{const r=e.target.closest('.chrow');if(!r||!r.draggable)return;dragFrom=+r.dataset.i;r.classList.add('drag');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragFrom)}catch{}});
+    box.addEventListener('dragend',()=>{dragFrom=null;$$('#chs .chrow').forEach(r=>r.classList.remove('drag','over'))});
+    box.addEventListener('dragover',e=>{if(dragFrom==null)return;e.preventDefault();const r=e.target.closest('.chrow');$$('#chs .chrow').forEach(x=>x.classList.toggle('over',x===r&&+x.dataset.i!==dragFrom))});
+    box.addEventListener('drop',e=>{if(dragFrom==null)return;e.preventDefault();const r=e.target.closest('.chrow');if(r){const to=+r.dataset.i;moveChapter(dragFrom,to)}dragFrom=null});
+  }}
+$('#sortCh').onclick=()=>{if(!cur||!cur.chapters.length)return;const num=t=>{const m=String(t).match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):Infinity};const keyed=cur.chapters.map((c,i)=>[c,i]);keyed.sort((a,b)=>{const d=num(a[0].title)-num(b[0].title);return d||a[0].title.localeCompare(b[0].title,undefined,{numeric:true})||a[1]-b[1]});cur.chapters=keyed.map(k=>k[0]);rendered=null;renderChapters();toast('Chapters sorted by their number.')};
 
 // cover studio
 const PAL=[['#3b1f4a','#f4d6e8','#ffffff'],['#0f3d3e','#e6c36a','#fdf8ec'],['#b3261e','#1a1a1a','#ffffff'],['#1d2b53','#ff8fa3','#ffffff'],['#f2efe6','#1a1a1a','#c0392b'],['#111111','#00c2ad','#ffffff'],['#ffd6e8','#c3b1e1','#5b4b8a'],['#d0f4de','#a9def9','#2f5d8a'],['#fff1c9','#f7a278','#8a4b32'],['#e4c1f9','#a9def9','#4a4e69'],['#fcd5ce','#cdeac0','#4f6d7a'],['#b8f2e6','#ffa5ab','#5e548e'],['#cfe8ff','#ffc6d9','#3d5a80'],['#f7d6ff','#fff0ab','#6a4c93']];
