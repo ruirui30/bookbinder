@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bookbinder</title>
 <meta name="description" content="An ebook converter and reader that runs in your browser. Open a PDF, EPUB, Word, HTML, Markdown or text file, read it, tidy its title and author, design or replace its cover, and save it as EPUB, PDF, Word, HTML, Markdown or text.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#32271a">
+<meta name="theme-color" content="#f3ead6">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -28,10 +28,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.04;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media(prefers-color-scheme:dark){body::after{opacity:.025}}
 :root[data-theme=light] body::after{opacity:.04}:root[data-theme=dark] body::after{opacity:.025}
-#scene{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201600%201000%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%3Cpath%20d%3D%27M0%2020C120%2070%20180%20150%20200%20250%27%20fill%3D%27none%27%20stroke%3D%27%23567040%27%20stroke-width%3D%275%27%2F%3E%3Cg%20transform%3D%27translate%2820%2040%29%20rotate%2830%29%27%3E%3Cellipse%20cx%3D%2722%27%20cy%3D%270%27%20rx%3D%2726%27%20ry%3D%2711%27%20fill%3D%27%2389a362%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2865%2095%29%20rotate%28-30%29%27%3E%3Cellipse%20cx%3D%2722%27%20cy%3D%270%27%20rx%3D%2726%27%20ry%3D%2711%27%20fill%3D%27%2389a362%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%28110%20150%29%20rotate%2830%29%27%3E%3Cellipse%20cx%3D%2722%27%20cy%3D%270%27%20rx%3D%2726%27%20ry%3D%2711%27%20fill%3D%27%2389a362%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%28155%20205%29%20rotate%28-30%29%27%3E%3Cellipse%20cx%3D%2722%27%20cy%3D%270%27%20rx%3D%2726%27%20ry%3D%2711%27%20fill%3D%27%2389a362%27%2F%3E%3C%2Fg%3E%3Crect%20x%3D%271000%27%20y%3D%27120%27%20width%3D%27560%27%20height%3D%27760%27%20fill%3D%27none%27%20stroke%3D%27%236b4f32%27%20stroke-width%3D%2710%27%20rx%3D%276%27%2F%3E%3Cline%20x1%3D%271000%27%20y1%3D%27272%27%20x2%3D%271560%27%20y2%3D%27272%27%20stroke%3D%27%236b4f32%27%20stroke-width%3D%278%27%2F%3E%3Crect%20x%3D%271030%27%20y%3D%27122%27%20width%3D%2746%27%20height%3D%27150%27%20fill%3D%27%238a6a44%27%2F%3E%3Crect%20x%3D%271094%27%20y%3D%27152%27%20width%3D%2740%27%20height%3D%27120%27%20fill%3D%27%239c5b4a%27%2F%3E%3Crect%20x%3D%271152%27%20y%3D%27142%27%20width%3D%2744%27%20height%3D%27130%27%20fill%3D%27%237b8a56%27%2F%3E%3Crect%20x%3D%271214%27%20y%3D%27132%27%20width%3D%2738%27%20height%3D%27140%27%20fill%3D%27%23c7a86a%27%2F%3E%3Crect%20x%3D%271270%27%20y%3D%27162%27%20width%3D%2748%27%20height%3D%27110%27%20fill%3D%27%235f6b4a%27%2F%3E%3Crect%20x%3D%271336%27%20y%3D%27137%27%20width%3D%2742%27%20height%3D%27135%27%20fill%3D%27%23a9884f%27%2F%3E%3Cline%20x1%3D%271000%27%20y1%3D%27424%27%20x2%3D%271560%27%20y2%3D%27424%27%20stroke%3D%27%236b4f32%27%20stroke-width%3D%278%27%2F%3E%3Crect%20x%3D%271030%27%20y%3D%27274%27%20width%3D%2746%27%20height%3D%27150%27%20fill%3D%27%237b8a56%27%2F%3E%3Crect%20x%3D%271094%27%20y%3D%27304%27%20width%3D%2740%27%20height%3D%27120%27%20fill%3D%27%23c7a86a%27%2F%3E%3Crect%20x%3D%271152%27%20y%3D%27294%27%20width%3D%2744%27%20height%3D%27130%27%20fill%3D%27%239c5b4a%27%2F%3E%3Crect%20x%3D%271214%27%20y%3D%27284%27%20width%3D%2738%27%20height%3D%27140%27%20fill%3D%27%235f6b4a%27%2F%3E%3Crect%20x%3D%271270%27%20y%3D%27314%27%20width%3D%2748%27%20height%3D%27110%27%20fill%3D%27%23a9884f%27%2F%3E%3Crect%20x%3D%271336%27%20y%3D%27289%27%20width%3D%2742%27%20height%3D%27135%27%20fill%3D%27%238a6a44%27%2F%3E%3Cline%20x1%3D%271000%27%20y1%3D%27576%27%20x2%3D%271560%27%20y2%3D%27576%27%20stroke%3D%27%236b4f32%27%20stroke-width%3D%278%27%2F%3E%3Crect%20x%3D%271030%27%20y%3D%27426%27%20width%3D%2746%27%20height%3D%27150%27%20fill%3D%27%239c5b4a%27%2F%3E%3Crect%20x%3D%271094%27%20y%3D%27456%27%20width%3D%2740%27%20height%3D%27120%27%20fill%3D%27%235f6b4a%27%2F%3E%3Crect%20x%3D%271152%27%20y%3D%27446%27%20width%3D%2744%27%20height%3D%27130%27%20fill%3D%27%23c7a86a%27%2F%3E%3Crect%20x%3D%271214%27%20y%3D%27436%27%20width%3D%2738%27%20height%3D%27140%27%20fill%3D%27%23a9884f%27%2F%3E%3Crect%20x%3D%271270%27%20y%3D%27466%27%20width%3D%2748%27%20height%3D%27110%27%20fill%3D%27%238a6a44%27%2F%3E%3Crect%20x%3D%271336%27%20y%3D%27441%27%20width%3D%2742%27%20height%3D%27135%27%20fill%3D%27%237b8a56%27%2F%3E%3Cline%20x1%3D%271000%27%20y1%3D%27728%27%20x2%3D%271560%27%20y2%3D%27728%27%20stroke%3D%27%236b4f32%27%20stroke-width%3D%278%27%2F%3E%3Crect%20x%3D%271030%27%20y%3D%27578%27%20width%3D%2746%27%20height%3D%27150%27%20fill%3D%27%23c7a86a%27%2F%3E%3Crect%20x%3D%271094%27%20y%3D%27608%27%20width%3D%2740%27%20height%3D%27120%27%20fill%3D%27%23a9884f%27%2F%3E%3Crect%20x%3D%271152%27%20y%3D%27598%27%20width%3D%2744%27%20height%3D%27130%27%20fill%3D%27%235f6b4a%27%2F%3E%3Crect%20x%3D%271214%27%20y%3D%27588%27%20width%3D%2738%27%20height%3D%27140%27%20fill%3D%27%238a6a44%27%2F%3E%3Crect%20x%3D%271270%27%20y%3D%27618%27%20width%3D%2748%27%20height%3D%27110%27%20fill%3D%27%237b8a56%27%2F%3E%3Crect%20x%3D%271336%27%20y%3D%27593%27%20width%3D%2742%27%20height%3D%27135%27%20fill%3D%27%239c5b4a%27%2F%3E%3Cline%20x1%3D%271000%27%20y1%3D%27880%27%20x2%3D%271560%27%20y2%3D%27880%27%20stroke%3D%27%236b4f32%27%20stroke-width%3D%278%27%2F%3E%3Crect%20x%3D%271030%27%20y%3D%27730%27%20width%3D%2746%27%20height%3D%27150%27%20fill%3D%27%235f6b4a%27%2F%3E%3Crect%20x%3D%271094%27%20y%3D%27760%27%20width%3D%2740%27%20height%3D%27120%27%20fill%3D%27%238a6a44%27%2F%3E%3Crect%20x%3D%271152%27%20y%3D%27750%27%20width%3D%2744%27%20height%3D%27130%27%20fill%3D%27%23a9884f%27%2F%3E%3Crect%20x%3D%271214%27%20y%3D%27740%27%20width%3D%2738%27%20height%3D%27140%27%20fill%3D%27%237b8a56%27%2F%3E%3Crect%20x%3D%271270%27%20y%3D%27770%27%20width%3D%2748%27%20height%3D%27110%27%20fill%3D%27%239c5b4a%27%2F%3E%3Crect%20x%3D%271336%27%20y%3D%27745%27%20width%3D%2742%27%20height%3D%27135%27%20fill%3D%27%23c7a86a%27%2F%3E%3Cpath%20d%3D%27M1360%20114q10%20-70%20-6%20-120M1384%20114q0%20-80%2020%20-120M1408%20114q6%20-70%2034%20-110%27%20fill%3D%27none%27%20stroke%3D%27%236f8a4f%27%20stroke-width%3D%276%27%2F%3E%3Crect%20x%3D%271352%27%20y%3D%2790%27%20width%3D%2784%27%20height%3D%2730%27%20rx%3D%275%27%20fill%3D%27%235a4026%27%2F%3E%3Cpolygon%20points%3D%2770%2C660%20540%2C624%20630%2C700%20160%2C746%27%20fill%3D%27%236b4f32%27%2F%3E%3Cpolygon%20points%3D%2770%2C660%20540%2C624%20540%2C640%2070%2C676%27%20fill%3D%27%235a4026%27%2F%3E%3Crect%20x%3D%2790%27%20y%3D%27730%27%20width%3D%2716%27%20height%3D%27210%27%20fill%3D%27%235a4026%27%2F%3E%3Crect%20x%3D%27590%27%20y%3D%27690%27%20width%3D%2716%27%20height%3D%27250%27%20fill%3D%27%235a4026%27%2F%3E%3Cpolygon%20points%3D%27340%2C602%20340%2C682%20190%2C670%20196%2C616%27%20fill%3D%27%23cdbfa0%27%2F%3E%3Cpolygon%20points%3D%27340%2C602%20340%2C682%20490%2C664%20484%2C612%27%20fill%3D%27%23cdbfa0%27%2F%3E%3Crect%20x%3D%27214%27%20y%3D%27624%27%20width%3D%2774%27%20height%3D%2740%27%20rx%3D%273%27%20fill%3D%27%2389a362%27%2F%3E%3Crect%20x%3D%27214%27%20y%3D%27624%27%20width%3D%2774%27%20height%3D%2716%27%20fill%3D%27%239cc1d6%27%2F%3E%3Cline%20x1%3D%27366%27%20y1%3D%27628%27%20x2%3D%27460%27%20y2%3D%27624%27%20stroke%3D%27%234a3a26%27%20stroke-width%3D%273%27%2F%3E%3Cline%20x1%3D%27366%27%20y1%3D%27640%27%20x2%3D%27460%27%20y2%3D%27636%27%20stroke%3D%27%234a3a26%27%20stroke-width%3D%273%27%2F%3E%3Cline%20x1%3D%27366%27%20y1%3D%27652%27%20x2%3D%27460%27%20y2%3D%27648%27%20stroke%3D%27%234a3a26%27%20stroke-width%3D%273%27%2F%3E%3Cline%20x1%3D%27366%27%20y1%3D%27664%27%20x2%3D%27460%27%20y2%3D%27660%27%20stroke%3D%27%234a3a26%27%20stroke-width%3D%273%27%2F%3E%3Cpath%20d%3D%27M506%20656q0%2042%2034%2044q34%20-2%2034%20-44%27%20fill%3D%27%23cdbfa0%27%20stroke%3D%27%235a4026%27%20stroke-width%3D%273%27%2F%3E%3Cellipse%20cx%3D%27540%27%20cy%3D%27656%27%20rx%3D%2734%27%20ry%3D%2710%27%20fill%3D%27%235a4026%27%2F%3E%3Cpath%20d%3D%27M530%20638q10%20-16%200%20-32M552%20638q10%20-16%200%20-32%27%20fill%3D%27none%27%20stroke%3D%27%23bcab86%27%20stroke-width%3D%274%27%2F%3E%3Cpath%20d%3D%27M640%20840q-30%20-120%20-70%20-170M656%20840q-6%20-150%20-10%20-190M672%20840q24%20-120%2064%20-168M664%20840q10%20-140%2036%20-176%27%20fill%3D%27none%27%20stroke%3D%27%236f8a4f%27%20stroke-width%3D%278%27%2F%3E%3Cg%20transform%3D%27translate%28570%20670%29%20rotate%28-40%29%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%270%27%20rx%3D%2730%27%20ry%3D%2712%27%20fill%3D%27%2389a362%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%28646%20650%29%20rotate%280%29%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%270%27%20rx%3D%2730%27%20ry%3D%2712%27%20fill%3D%27%23567040%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%28736%20672%29%20rotate%2844%29%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%270%27%20rx%3D%2730%27%20ry%3D%2712%27%20fill%3D%27%2389a362%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%28700%20664%29%20rotate%2824%29%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%270%27%20rx%3D%2730%27%20ry%3D%2712%27%20fill%3D%27%236f8a4f%27%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%27M600%20840h120l-16%2070h-88z%27%20fill%3D%27%235a4026%27%2F%3E%3C%2Fsvg%3E") center bottom/cover no-repeat}
-@media(prefers-color-scheme:dark){#scene{opacity:.2}}
-:root[data-theme=light] #scene{opacity:.22}:root[data-theme=dark] #scene{opacity:.2}
-@media(max-width:700px){#scene{opacity:.14}}
+#scene{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#efe4cb url("bg.jpg") center center/cover no-repeat}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0}
 button,select,input{font:inherit;font-size:16px}
 button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600;background:var(--plum2);color:var(--ink)}
@@ -46,6 +43,37 @@ label{font-size:14px;color:var(--mute);display:grid;gap:4px}
 </head>
 <body>
 <div id="scene" aria-hidden="true"></div>
+
+<button type="button" id="railBtn" aria-label="Menu" aria-expanded="false">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+</button>
+<nav id="rail" aria-label="Main">
+  <a class="brand" href="#" data-nav="home" aria-label="Bookbinder home">
+    <svg viewBox="0 0 64 60" aria-hidden="true" class="logo">
+      <g transform="translate(32 11)">
+        <g fill="#f3ebdd"><ellipse cx="0" cy="-6" rx="3.2" ry="7"/><ellipse cx="0" cy="-6" rx="3.2" ry="7" transform="rotate(60)"/><ellipse cx="0" cy="-6" rx="3.2" ry="7" transform="rotate(120)"/><ellipse cx="0" cy="-6" rx="3.2" ry="7" transform="rotate(180)"/><ellipse cx="0" cy="-6" rx="3.2" ry="7" transform="rotate(240)"/><ellipse cx="0" cy="-6" rx="3.2" ry="7" transform="rotate(300)"/></g>
+        <circle r="4" fill="#e6c36a"/>
+      </g>
+      <path d="M32 20c-8-5-18-4-24-2v30c6-2 16-3 24 2 8-5 18-4 24-2V18c-6-2-16-3-24 2z" fill="#f3ebdd" stroke="#caa25e" stroke-width="1.5"/>
+      <path d="M32 20v32" stroke="#caa25e" stroke-width="1.5" fill="none"/>
+      <g stroke="#caa25e" stroke-width="1" opacity=".7"><path d="M13 27h13M13 33h13M13 39h11M38 27h13M38 33h13M38 39h11"/></g>
+    </svg>
+    <span>Bookbinder</span>
+  </a>
+  <div class="railsep"></div>
+  <div class="navlinks">
+    <a href="#" class="nav" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Home</span></a>
+    <a href="#" class="nav" data-nav="read"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-1.5-8-1v12c2-.5 5-1 8 1 3-2 6-1.5 8-1V5c-2-.5-5-1-8 1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6v12" stroke="currentColor" stroke-width="1.7"/></svg><span>Read</span></a>
+    <a href="#" class="nav" data-nav="web"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Web Novels</span></a>
+    <a href="#" class="nav" data-nav="convert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4M4 13a8 8 0 0 0 14 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 3v4h4M18 21v-4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Convert</span></a>
+    <a href="#" class="nav" data-nav="cover"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.5" cy="9.5" r="1.6" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Cover Studio</span></a>
+    <a href="#" class="nav" data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3M12 19v3M22 12h-3M5 12H2M19 19l-2-2M7 7L5 5M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Settings</span></a>
+  </div>
+  <div class="railfoot" aria-hidden="true">
+    <svg viewBox="0 0 60 70"><g stroke="#8a6a44" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"><path d="M30 70V34M30 46c-6-3-12-10-14-18M30 42c6-4 12-9 16-16M30 50c-5-2-10-5-14-9"/></g><g fill="#f3ebdd" opacity=".9"><g transform="translate(16 16)"><g fill="#f3ebdd"><ellipse cx="0" cy="-5" rx="2.6" ry="6"/><ellipse cx="0" cy="-5" rx="2.6" ry="6" transform="rotate(72)"/><ellipse cx="0" cy="-5" rx="2.6" ry="6" transform="rotate(144)"/><ellipse cx="0" cy="-5" rx="2.6" ry="6" transform="rotate(216)"/><ellipse cx="0" cy="-5" rx="2.6" ry="6" transform="rotate(288)"/></g><circle r="3" fill="#e6c36a"/></g><g transform="translate(44 22) scale(.85)"><g fill="#f3ebdd"><ellipse cx="0" cy="-5" rx="2.6" ry="6"/><ellipse cx="0" cy="-5" rx="2.6" ry="6" transform="rotate(72)"/><ellipse cx="0" cy="-5" rx="2.6" ry="6" transform="rotate(144)"/><ellipse cx="0" cy="-5" rx="2.6" ry="6" transform="rotate(216)"/><ellipse cx="0" cy="-5" rx="2.6" ry="6" transform="rotate(288)"/></g><circle r="3" fill="#e6c36a"/></g></g></svg>
+  </div>
+</nav>
+<div id="railScrim" hidden></div>
 
 <style>
 #top{position:relative;overflow:hidden;color:#fff;padding-top:env(safe-area-inset-top);background:radial-gradient(120% 95% at 88% -25%, #4d3b22 0%, transparent 55%),radial-gradient(90% 85% at -5% 120%, #241a10 0%, transparent 60%),var(--plum)}
@@ -885,6 +913,109 @@ function showView(){$$('#rView button').forEach(b=>b.setAttribute('aria-pressed'
     for(let n=1;n<=cur.pdf.numPages;n++){const d=document.createElement('div');d.dataset.n=n;d.style.aspectRatio='0.707';box.append(d);io.observe(d)}}
   if(view==='pages')rbox.scrollTop=0}
 }
+</script>
+<style>
+/* ===== Redesign: parchment theme + bookshop backdrop + left sidebar (matches Rui's mockup) ===== */
+:root{--wood:#3a2a18;--wood2:#2a1d10;--rail:236px;--goldline:#c6a24f}
+html{background:#efe4cb}
+#scene{background:#efe4cb url("bg.jpg") center center/cover no-repeat fixed}
+body{background:transparent;padding-left:var(--rail)}
+body::before,body::after{display:none}
+
+/* --- Sidebar --- */
+#rail{position:fixed;top:0;left:0;bottom:0;width:var(--rail);z-index:40;display:flex;flex-direction:column;
+  padding:22px 16px 14px;overflow:auto;
+  background:
+   radial-gradient(120% 40% at 50% 0%, rgba(120,90,50,.35), transparent 60%),
+   linear-gradient(180deg,#43301b,#2c1e10 70%,#241810);
+  border-right:2px solid #5a4126;
+  box-shadow:inset -1px 0 0 rgba(210,170,100,.25), 4px 0 24px rgba(0,0,0,.18)}
+#rail .brand{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#f3ebdd;padding:6px 0 4px}
+#rail .brand .logo{width:58px;height:54px}
+#rail .brand span{font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:700;letter-spacing:.3px;color:#f6edda}
+#rail .railsep{height:1px;margin:14px 6px 16px;background:linear-gradient(90deg,transparent,rgba(214,176,108,.55),transparent);position:relative}
+#rail .railsep::after{content:"❖";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#caa25e;font-size:11px;background:#2c1e10;padding:0 6px}
+#rail .navlinks{display:flex;flex-direction:column;gap:4px}
+#rail .nav{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;text-decoration:none;
+  color:#e7d4b0;font-weight:600;font-size:16px;transition:background .12s,color .12s}
+#rail .nav svg{width:21px;height:21px;flex:none;color:#d7b070}
+#rail .nav:hover{background:rgba(226,190,120,.12);color:#fbf3e2}
+#rail .nav[aria-current=page]{background:linear-gradient(90deg,#b98f45,#9c7436);color:#2a1d0c;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+#rail .nav[aria-current=page] svg{color:#3a2a10}
+#rail .railfoot{margin-top:auto;padding-top:18px;display:flex;justify-content:center;opacity:.9}
+#rail .railfoot svg{width:60px;height:70px}
+#railBtn{display:none;position:fixed;top:12px;left:12px;z-index:50;min-height:0;width:42px;height:42px;padding:0;align-items:center;justify-content:center;
+  background:linear-gradient(#43301b,#2c1e10);color:#f3ebdd;border:1px solid #5a4126;border-radius:11px;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+#railScrim{position:fixed;inset:0;z-index:35;background:rgba(30,20,10,.45);border:0}
+
+/* --- Hero on parchment --- */
+#top{background:transparent;color:var(--ink);overflow:visible}
+#top::before,#top::after{display:none}
+#top h1{color:#4a3317;font-size:clamp(40px,6.4vw,58px);text-shadow:0 1px 0 rgba(255,250,235,.5)}
+#top p{color:#5c4a31}
+.fmts span{background:rgba(74,51,23,.08);color:#5c4a31}
+.fmts b{color:var(--tealink)}
+
+/* --- Gold-framed parchment cards --- */
+#drop,#web,#empty li,.fmt,.opts,.fixbox{
+  background:linear-gradient(#fdf8ec,#f5ead3)!important;
+  border:1px solid var(--goldline)!important;border-radius:16px;
+  box-shadow:0 8px 22px rgba(74,46,16,.14), inset 0 0 0 4px #fbf4e4, inset 0 0 0 5px rgba(198,162,79,.5)!important;
+  color:var(--ink)}
+#drop{border-style:solid!important}
+#drop.over{background:linear-gradient(#f3e6c8,#ecdcbb)!important;border-color:var(--teal)!important}
+#drop strong{color:#4a3317}#drop small,#drop+*{color:#6f5c3f}
+#drop svg rect[fill="#241a10"]{fill:#caa25e}
+
+/* Web-novels card: dark text on parchment */
+#web{padding:20px 22px}
+#web>label,#web b,#bm b{color:#4a3317}
+#web .inl,#wNote,#bm{color:#6f5c3f}
+#bm{border-top:1px solid rgba(198,162,79,.5)}
+#bmCopy{background:rgba(74,51,23,.1);color:#4a3317}
+
+/* Feature cards (landing) */
+#empty li{padding:22px 20px}
+#empty li h3{color:#4a3317}
+#empty li::before{background:var(--teal)}
+
+/* Library + work surfaces */
+#lib{background:rgba(251,244,230,.82);backdrop-filter:blur(2px);border-bottom:1px solid var(--goldline)}
+footer{background:transparent;border-top:1px solid rgba(198,162,79,.5)}
+#head h2{color:#4a3317}
+
+@media(max-width:860px){
+  :root{--rail:0px}
+  body{padding-left:0;padding-top:58px}
+  #railBtn{display:flex}
+  #rail{transform:translateX(-110%);transition:transform .22s ease;width:264px}
+  html.rail-open #rail{transform:none}
+  html:not(.rail-open) #railScrim{display:none}
+}
+@media(min-width:861px){#railBtn,#railScrim{display:none!important}}
+</style>
+<script>
+(()=>{
+ const rail=document.getElementById('rail'),btn=document.getElementById('railBtn'),scrim=document.getElementById('railScrim');
+ const openRail=o=>{document.documentElement.classList.toggle('rail-open',o);btn&&btn.setAttribute('aria-expanded',o?'true':'false');if(scrim)scrim.hidden=!o};
+ btn&&btn.addEventListener('click',()=>openRail(!document.documentElement.classList.contains('rail-open')));
+ scrim&&scrim.addEventListener('click',()=>openRail(false));
+ const bookOpen=()=>{const w=document.getElementById('work');return w&&!w.classList.contains('hide')};
+ const toTab=t=>{const b=document.querySelector('#tabs [data-tab="'+t+'"]');if(b){b.click();document.getElementById('work').scrollIntoView({behavior:'smooth',block:'start'});return true}return false};
+ const flash=m=>{const t=document.getElementById('toast');if(t){t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600)}};
+ const go={
+  home(){window.scrollTo({top:0,behavior:'smooth'})},
+  web(){const el=document.getElementById('web')||document.getElementById('top');el&&el.scrollIntoView({behavior:'smooth',block:'start'})},
+  read(){bookOpen()?toTab('read'):(flash('Open a book first — drop or choose a file.'),go.home())},
+  convert(){bookOpen()?toTab('convert'):(flash('Open a book first — drop or choose a file.'),go.home())},
+  cover(){bookOpen()?toTab('cover'):(flash('Open a book first — drop or choose a file.'),go.home())},
+  settings(){if(bookOpen()){toTab('read');setTimeout(()=>{const r=document.getElementById('rbar');r&&r.scrollIntoView({behavior:'smooth',block:'center'})},120)}else flash('Reading settings appear once a book is open.')}
+ };
+ const links=[...document.querySelectorAll('#rail [data-nav]')];
+ const setActive=k=>document.querySelectorAll('#rail .nav').forEach(a=>a.setAttribute('aria-current',a.dataset.nav===k?'page':'false'));
+ links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const k=a.dataset.nav;(go[k]||go.home)();if(a.classList.contains('nav'))setActive(k);else setActive('home');if(window.matchMedia('(max-width:860px)').matches)openRail(false)}));
+ setActive('home');
+})();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
