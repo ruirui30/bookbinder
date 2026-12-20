@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bookbinder</title>
+<title>Bindwell Archive</title>
 <meta name="description" content="An ebook converter and reader that runs in your browser. Open a PDF, EPUB, Word, HTML, Markdown or text file, read it, tidy its title and author, design or replace its cover, and save it as EPUB, PDF, Word, HTML, Markdown or text.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f3ead6">
@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Bookbinder">
+<meta name="apple-mobile-web-app-title" content="Bindwell Archive">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,700;9..144,1,400&family=Inter:wght@400;600;700&family=Noto+Serif:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Serif+TC:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Dancing+Script:wght@500;700&family=Caveat:wght@500;700&family=Quicksand:wght@500;600;700&display=swap">
@@ -48,7 +48,7 @@ label{font-size:14px;color:var(--mute);display:grid;gap:4px}
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
 </button>
 <nav id="rail" aria-label="Main">
-  <a class="brand" href="#" data-nav="home" aria-label="Bookbinder home">
+  <a class="brand" href="#" data-nav="home" aria-label="Bindwell Archive home">
     <svg viewBox="0 0 64 60" aria-hidden="true" class="logo">
       <g transform="translate(32 11)">
         <g fill="#f3ebdd"><ellipse cx="0" cy="-6" rx="3.2" ry="7"/><ellipse cx="0" cy="-6" rx="3.2" ry="7" transform="rotate(60)"/><ellipse cx="0" cy="-6" rx="3.2" ry="7" transform="rotate(120)"/><ellipse cx="0" cy="-6" rx="3.2" ry="7" transform="rotate(180)"/><ellipse cx="0" cy="-6" rx="3.2" ry="7" transform="rotate(240)"/><ellipse cx="0" cy="-6" rx="3.2" ry="7" transform="rotate(300)"/></g>
@@ -58,7 +58,7 @@ label{font-size:14px;color:var(--mute);display:grid;gap:4px}
       <path d="M32 20v32" stroke="#caa25e" stroke-width="1.5" fill="none"/>
       <g stroke="#caa25e" stroke-width="1" opacity=".7"><path d="M13 27h13M13 33h13M13 39h11M38 27h13M38 33h13M38 39h11"/></g>
     </svg>
-    <span>Bookbinder</span>
+    <span>Bindwell Archive</span>
   </a>
   <div class="railsep"></div>
   <div class="navlinks">
@@ -75,9 +75,9 @@ label{font-size:14px;color:var(--mute);display:grid;gap:4px}
 </nav>
 <div id="railScrim" hidden></div>
 
-<div id="stage" aria-label="Bookbinder home">
+<div id="stage" aria-label="Bindwell Archive home">
   <div class="stageInner">
-    <img class="heroimg" src="hero.jpg" alt="Bookbinder — open, read, collect and transform your books" draggable="false">
+    <img class="heroimg" src="hero.jpg" alt="Bindwell Archive — open, read, collect and transform your books" draggable="false">
     <button type="button" class="hot hotDrop" id="hotDrop" aria-label="Open books from your device"></button>
     <button type="button" class="hot hotChoose" id="hotChoose" aria-label="Choose files">Choose files</button>
     <span class="hot hotslot" id="slotBm" aria-hidden="true"></span>
@@ -118,7 +118,7 @@ label{font-size:14px;color:var(--mute);display:grid;gap:4px}
 <header id="top">
   <div class="wrap">
     <div>
-      <h1>Bookbinder</h1>
+      <h1>Bindwell Archive</h1>
       <p>Open any ebook, document or saved web novel, read it in comfort, give it a new cover, and save it in the format your reader wants. Titles and authors are tidied for you. Files are processed on your device and never uploaded.</p>
       <div class="fmts"><b>Opens</b><span>Saved web novels</span><span>PDF</span><span>EPUB</span><span>Word .docx</span><span>HTML</span><span>Markdown</span><span>Text</span></div>
       <div class="fmts" style="margin-top:12px"><b>Saves as</b><span>EPUB</span><span>PDF</span><span>Word .docx</span><span>HTML</span><span>Markdown</span><span>Text</span><span>Cover PNG</span></div>
@@ -149,14 +149,14 @@ label{font-size:14px;color:var(--mute);display:grid;gap:4px}
       <button type="button" id="wInstall" class="hide">Install as app</button>
       <div id="bm">
                 <ol>
-          <li>On a computer: show your bookmarks bar in Chrome or Safari (Cmd+Shift+B) and drag this to it: <a id="bmLink" href="#" title="Drag me to your bookmarks bar">Save to Bookbinder</a>. On iPhone or iPad: <button type="button" id="bmCopy">Copy the code</button>, bookmark any page in Safari, then edit that bookmark and paste the code as its address.</li>
+          <li>On a computer: show your bookmarks bar in Chrome or Safari (Cmd+Shift+B) and drag this to it: <a id="bmLink" href="#" title="Drag me to your bookmarks bar">Save to Bindwell Archive</a>. On iPhone or iPad: <button type="button" id="bmCopy">Copy the code</button>, bookmark any page in Safari, then edit that bookmark and paste the code as its address.</li>
           <li>Open the novel’s first chapter you want, tap or click the bookmark, and pick how many chapters.</li>
           <li>Open the saved file from Downloads in here — it becomes a book with the right title and author.</li>
         </ol>
       </div>
     </form>
 <script type="text/plain" id="bmSrc">(async()=>{if(window.__bbRun)return;window.__bbRun=1;
-const max=parseInt(prompt('Bookbinder: how many chapters to collect, starting from this one?','50'));if(!max){window.__bbRun=0;return}
+const max=parseInt(prompt('Bindwell Archive: how many chapters to collect, starting from this one?','50'));if(!max){window.__bbRun=0;return}
 const SEL=['#chapter-content','.chapter-content','#chr-content','.chr-c','#chaptercontent','.chapter-c','.reading-content .text-left','.reading-content','.text-left','.chapter__content','.chapter-body','#chapter_body','.entry-content','#novel_content','#htmlContent','.read-content','.txt','#booktxt','#content','article','main'];
 const JUNK=/(read|find|visit|get)\b.{0,40}\b(latest|newest|first|fastest|full|updated?)\b.{0,30}\b(chapters?|novels?|releases?|version)|(novel(bin|full|fire|updates|hall|bob)|light-?novel\w*|webnovel|wuxiaworld|freewebnovel|boxnovel|foxaholic)\s*\.\s*(com|net|org|me|co)|^(advertisement|sponsored content|ads?)$|translator\s*:|editor\s*:|please (support|whitelist)|ad ?block|report chapter|^(prev|previous|next|index|table of contents|toc|chapter list)(\s*chapter)?$/i;
 const CH=/(chapter|chap\.?|ch\.?\s*\d|episode|prologue|epilogue|side story|extra|第.{1,8}[章话話回节]|\d+\s*화|chương|capítulo)/i;
@@ -193,9 +193,9 @@ let first=extract(document,location.href);for(let k=0;k<10&&first.len<100;k++){a
 let novel=first.meta.novel,author=first.meta.author;
 const out=[];let url=location.href,why='';const seen=new Set();
 for(let i=0;i<max&&url&&!stop;i++){
- if(seen.has(url)){why='the Next link led back to an earlier chapter';break}seen.add(url);msg.textContent='Bookbinder: collecting chapter '+(i+1)+' of '+max+'…';
+ if(seen.has(url)){why='the Next link led back to an earlier chapter';break}seen.add(url);msg.textContent='Bindwell Archive: collecting chapter '+(i+1)+' of '+max+'…';
  let x=null,err='';
- if(i===0)x=first;else{try{x=await viaFetch(url)}catch(e){err=e.message}if(!x||x.len<100){msg.textContent='Bookbinder: chapter '+(i+1)+' — loading it the slower way…';const y=await viaFrame(url);if(y&&(!x||y.len>x.len))x=y}}
+ if(i===0)x=first;else{try{x=await viaFetch(url)}catch(e){err=e.message}if(!x||x.len<100){msg.textContent='Bindwell Archive: chapter '+(i+1)+' — loading it the slower way…';const y=await viaFrame(url);if(y&&(!x||y.len>x.len))x=y}}
  if(!x||x.len<50){why='chapter '+(i+1)+' couldn’t be read ('+(err||'no story text — it may need a login or be locked')+')';break}
  if(!novel)novel=x.meta.novel;
  if(!author)author=x.meta.author;
@@ -204,10 +204,10 @@ for(let i=0;i<max&&url&&!stop;i++){
  if(url&&!stop)await wait(700);
 }
 novel=(novel||document.title||'Web novel').replace(/^read\s+/i,'').trim();
-if(!out.length){msg.textContent='Bookbinder: no story text found on this page.';st.remove();setTimeout(()=>box.remove(),8000);window.__bbRun=0;return}
+if(!out.length){msg.textContent='Bindwell Archive: no story text found on this page.';st.remove();setTimeout(()=>box.remove(),8000);window.__bbRun=0;return}
 const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(novel)+'</title><meta name="author" content="'+esc(author||'')+'"><meta name="bookbinder-source" content="'+esc(location.href)+'"></head><body>'+out.join('\n')+'</body></html>';
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=(novel.replace(/[\\/:*?"<>|]+/g,' ').trim().slice(0,80)||'novel')+'.html';document.body.append(a);a.click();
-msg.textContent='Bookbinder: saved '+out.length+' chapter'+(out.length>1?'s':'')+' to Downloads.'+(why&&!stop?' Stopped early because '+why+'.':'')+' Open the file in Bookbinder.';
+msg.textContent='Bindwell Archive: saved '+out.length+' chapter'+(out.length>1?'s':'')+' to Downloads.'+(why&&!stop?' Stopped early because '+why+'.':'')+' Open the file in Bindwell Archive.';
 const ok=document.createElement('button');ok.textContent='Close';ok.style.cssText=st.style.cssText;ok.onclick=()=>box.remove();st.replaceWith(ok);window.__bbRun=0})();
 </script>
     </div>
@@ -239,7 +239,7 @@ const ok=document.createElement('button');ok.textContent='Close';ok.style.cssTex
 </style>
 <section id="empty" class="wrap">
   <ol>
-    <li><h3>Read</h3><p>An easy-on-the-eyes reader: sepia, dusk and night themes, a dyslexia-friendly font, line spacing and width. Your place is remembered.</p></li><li><h3>Collect</h3><p>Use the “Save to Bookbinder” bookmark on a web novel and open the saved file here to get one tidy book with the right title and author.</p></li>
+    <li><h3>Read</h3><p>An easy-on-the-eyes reader: sepia, dusk and night themes, a dyslexia-friendly font, line spacing and width. Your place is remembered.</p></li><li><h3>Collect</h3><p>Use the “Save to Bindwell Archive” bookmark on a web novel and open the saved file here to get one tidy book with the right title and author.</p></li>
     <li><h3>Convert</h3><p>PDF to EPUB, EPUB to PDF, Word to EPUB and more. PDFs in Burmese, Chinese or any script are drawn exactly as written.</p></li>
     <li><h3>Re-cover</h3><p>Upload any image as the cover, or design one from the title and author, then use it in every format you save.</p></li>
   </ol>
@@ -396,7 +396,7 @@ const ok=document.createElement('button');ok.textContent='Close';ok.style.cssTex
 <style>
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-bottom:env(safe-area-inset-bottom)}footer .wrap{padding-block:20px}
 </style>
-<footer><div class="wrap">Conversion keeps text, headings and pictures; fancy layouts, tables and footnotes become plain paragraphs. DRM-locked books can't be opened. Books stay open only while this page is open. On iPhone or iPad, tap Share › Add to Home Screen to install Bookbinder; it then works offline too.</div></footer>
+<footer><div class="wrap">Conversion keeps text, headings and pictures; fancy layouts, tables and footnotes become plain paragraphs. DRM-locked books can't be opened. Books stay open only while this page is open. On iPhone or iPad, tap Share › Add to Home Screen to install Bindwell Archive; it then works offline too.</div></footer>
 
 <div id="toast" role="alert" style="position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;max-width:90vw;z-index:9;display:none"></div>
 
