@@ -1,6 +1,6 @@
 {
-  "name": "Bindwell Archive",
-  "short_name": "Bindwell",
+  "name": "Bookbinder",
+  "short_name": "Bookbinder",
   "description": "Convert, read and re-cover ebooks in your browser. PDF, EPUB, Word, HTML, Markdown and text.",
   "start_url": "./",
   "scope": "./",
