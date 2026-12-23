@@ -43,6 +43,7 @@ label{font-size:14px;color:var(--mute);display:grid;gap:4px}
 </head>
 <body>
 <div id="scene" aria-hidden="true"></div>
+<input id="file" type="file" multiple accept=".pdf,.epub,.docx,.txt,.md,.markdown,.html,.htm,.xhtml,application/pdf,application/epub+zip,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown,text/html" style="position:fixed;width:1px;height:1px;opacity:0;left:-10px;top:-10px">
 
 <button type="button" id="railBtn" aria-label="Menu" aria-expanded="false">
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
@@ -78,8 +79,8 @@ label{font-size:14px;color:var(--mute);display:grid;gap:4px}
 <div id="stage" aria-label="Bookbinder home">
   <div class="stageInner">
     <img class="heroimg" src="hero.jpg" alt="Bookbinder — open, read, collect and transform your books" draggable="false">
-    <button type="button" class="hot hotDrop" id="hotDrop" aria-label="Open books from your device"></button>
-    <button type="button" class="hot hotChoose" id="hotChoose" aria-label="Choose files">Choose files</button>
+    <label class="hot hotDrop" id="hotDrop" for="file" aria-label="Open books from your device"></label>
+    <label class="hot hotChoose" id="hotChoose" for="file" aria-label="Choose files">Choose files</label>
     <span class="hot hotslot" id="slotBm" aria-hidden="true"></span>
     <span class="hot hotslot" id="slotCopy" aria-hidden="true"></span>
   </div>
@@ -138,8 +139,7 @@ label{font-size:14px;color:var(--mute);display:grid;gap:4px}
       </svg>
       <strong>Drop books here</strong>
       <small>or choose one or more files from your device</small><br>
-      <button class="go" id="pick" type="button">Choose files</button>
-      <input id="file" type="file" multiple accept=".pdf,.epub,.docx,.txt,.md,.markdown,.html,.htm,.xhtml,application/pdf,application/epub+zip,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown,text/html" class="hide">
+      <label class="go" id="pick" for="file">Choose files</label>
     </div>
     <form id="web" autocomplete="off">
       <label for="wUrl">Web novel link</label>
@@ -741,7 +741,6 @@ $('#sendBtn').onclick=async()=>{if(!cur||working)return;const k=$('#sendFmt').va
 
 // ---------- UI ----------
 const drop=$('#drop');
-$('#pick').onclick=()=>$('#file').click();
 $('#file').onchange=e=>{openFiles([...e.target.files]);e.target.value=''};
 for(const ev of['dragenter','dragover'])addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')});
 for(const ev of['dragleave','drop'])addEventListener(ev,e=>{e.preventDefault();if(ev==='drop'||!e.relatedTarget)drop.classList.remove('over')});
@@ -1068,10 +1067,6 @@ body.vnarrow #empty li p{color:#6b573a;font-size:12.5px;line-height:1.5}
 <script>
 (()=>{
  const stage=document.getElementById('stage'),work=document.getElementById('work');
- const file=document.getElementById('file');
- const open=()=>file&&file.click();
- document.getElementById('hotChoose')?.addEventListener('click',open);
- document.getElementById('hotDrop')?.addEventListener('click',open);
  // allow dropping a file anywhere on the home art (the app's global drop handler does the rest)
  for(const ev of['dragover','dragenter'])addEventListener(ev,e=>{e.preventDefault()});
  // the real bookmark controls: live in #web (readable card) on phones,
